@@ -1,0 +1,87 @@
+Buatkan project fullstack untuk aplikasi diagnostik jaringan seperti pada gambar yang aku upload. 
+Gunakan:
+
+- Backend: Golang (net/http)
+- Frontend: Vite + React + TypeScript
+- Komunikasi: REST API JSON
+
+## Fitur yang harus ada:
+
+### 1. Ping Test
+Endpoint backend:
+- POST /api/ping
+- Input JSON:
+  {
+    "target": "8.8.8.8",
+    "count": 4,
+    "timeout": 10
+  }
+- Output JSON:
+  {
+    "sent": number,
+    "received": number,
+    "loss": number,
+    "min": number,
+    "avg": number,
+    "max": number,
+    "raw": string   // hasil ping mentah
+  }
+
+Backend menjalankan perintah ping sesuai OS:
+- Linux: `ping -c <count> -W <timeout> <target>`
+- Parsing hasil lalu return dalam JSON.
+
+### 2. Traceroute Test
+Endpoint backend:
+- POST /api/traceroute
+- Input JSON:
+  {
+    "target": "8.8.8.8"
+  }
+- Output JSON:
+  {
+    "hops": [
+      { "hop": number, "ip": string, "time_ms": number }
+    ],
+    "raw": string
+  }
+
+Backend menjalankan:
+- Linux: `traceroute <target>`
+
+### 3. Frontend (Vite + React)
+Komponen UI:
+- Form Ping: input target, count, timeout → tombol "Start"
+- Form Traceroute: input target → tombol "Start"
+- Tampilkan hasil seperti pada gambar yang aku upload:
+  - Hasil ping (sent, received, loss, min/avg/max)
+  - Hasil traceroute (list hop)
+- Layout sederhana, mirip router UI.
+
+### 4. Struktur Project
+Root folder:
+- /backend → Golang app (main.go)
+- /frontend → Vite React TS
+
+
+### 5. Jalankan Development
+Backend:
+- go mod init
+- go run main.go (port 8080)
+
+Frontend:
+- npm create vite@latest
+- npm run dev (port 5173)
+- Gunakan proxy ke backend:
+  proxy: { "/api": "http://localhost:8080" }
+
+### 6. Deliverables
+- Source code lengkap backend + frontend
+- Fungsi ping & traceroute berjalan di Linux
+- UI siap pakai mirip layout admin-router.
+
+Gunakan file referensi UI dari gambar berikut:
+/mnt/data/c93b0e8a-b65a-4948-acea-d58c64ef2d75.png
+
+Tolong hasilkan seluruh struktur code dan implementasi lengkap.
+

@@ -1,0 +1,23 @@
+# Build output
+network-diagnostics
+*.exe
+
+# Frontend
+frontend/dist
+frontend/node_modules
+frontend/.vite
+
+# Backend build artifacts
+backend/frontend
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
